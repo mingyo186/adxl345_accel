@@ -1,0 +1,31 @@
+adxl345_accel_node:
+  ros__parameters:
+    # ── Fake Mode ──────────────────────────────────────
+    fake_mode: true             # true: random data, false: real I2C
+
+    # ── I2C Settings ────────────────────────────────────
+    i2c_bus: 1                  # /dev/i2c-1
+    device_address: 0x53        # ADXL345 default (ALT=LOW), 0x1D if ALT=HIGH
+
+    # ── Publish Rate ────────────────────────────────────
+    publish_rate: 50.0          # Hz
+
+    # ── TF Frame ────────────────────────────────────────
+    frame_id: "accel_link"
+
+    # ── Accelerometer Range ─────────────────────────────
+    #   accel_range: 0=±2g  1=±4g  2=±8g  3=±16g
+    accel_range: 0
+
+    # ── Resolution Mode ─────────────────────────────────
+    #   true: 13-bit full resolution (3.9 mg/LSB all ranges)
+    #   false: 10-bit mode (LSB varies by range)
+    full_resolution: true
+
+    # ── Data Rate (BW_RATE register) ────────────────────
+    #   0x06=6.25Hz  0x07=12.5Hz  0x08=25Hz  0x09=50Hz
+    #   0x0A=100Hz   0x0B=200Hz   0x0C=400Hz 0x0D=800Hz
+    data_rate: 0x0A             # 100 Hz
+
+    # ── Covariance (diagonal) ──────────────────────────
+    accel_covariance: 0.04      # m²/s⁴
